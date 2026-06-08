@@ -1,0 +1,262 @@
+/* frontend/src/App.css*/
+/* v4：增加最後一張提示彈出式視窗動畫 */
+
+:root {
+  --app-bg: #E9EEF3;
+  --card-bg: #FFFFFF;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --text-primary: #000000;
+  --text-secondary: #3c3c3c;
+  --primary-color: #3B71CA;
+  --primary-color-hover: #3566B6;
+  --secondary-color: #E0E0E0;
+  --border-color: #DEE2E6;
+  --polyp-color: rgb(59, 102, 210);
+  --tumor-color: rgb(255, 94, 0);
+  --font-family: 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+}
+
+html, body, #root, .app-container {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--app-bg);
+  overflow: hidden;
+}
+.app-container {
+  display: flex; flex-direction: column;
+  height: 100vh; box-sizing: border-box;
+  padding: 24px; gap: 24px;
+}
+
+.top-area {
+  display: flex; flex: 1 1 60%;
+  gap: 24px; min-height: 0;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  display: flex; flex-direction: column;
+}
+
+.image-card { flex: 1; padding: 12px; }
+
+.card-header {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 12px;
+}
+.card-header h3 { margin: 0; font-size: 16px; color: var(--text-primary); }
+.tag {
+  background-color: #F1F3F5; color: var(--text-secondary);
+  padding: 4px 8px; border-radius: 4px;
+  font-size: 12px; font-weight: bold;
+}
+
+.image-wrapper {
+  flex-grow: 1; display: flex;
+  align-items: center; justify-content: center;
+  background-color: #000; border-radius: 4px;
+  overflow: hidden;
+}
+.image-wrapper img {
+  max-width: 100%; max-height: 100%;
+  object-fit: contain;
+}
+
+.bottom-area {
+  display: flex; flex: 1 1 40%;
+  gap: 24px; min-height: 0;
+}
+
+.controls-card { flex: 1; padding: 16px 20px; }
+.annotation-panel { flex-basis: 60%; }
+.annotation-panel h3 { margin: 0 0 12px 0; font-size: 16px; color: #1c3d5a; }
+.annotation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.btn-delete-all {
+  background: none;
+  border: 1px solid #f8d7da;
+  color: #842029;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-delete-all:hover {
+  background-color: #f8d7da;
+  color: #6a1a21;
+}
+.diagnosis-panel { flex-basis: 40%; justify-content: space-between; }
+
+.annotation-list { flex-grow: 1; overflow-y: auto; margin-bottom: 16px; }
+
+.annotation-item {
+  display: flex; align-items: center;
+  background-color: #F8F9FA; border: 1px solid var(--border-color);
+  border-radius: 6px; padding: 8px 12px;
+  margin-bottom: 8px; cursor: pointer;
+  transition: all 0.2s ease;
+}
+.annotation-item.selected {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(59, 113, 202, 0.3);
+}
+.annotation-item > span { font-weight: 500; margin-right: auto; color: #3c4a56;}
+
+.label-buttons {
+  display: flex;
+  gap: 8px;
+  margin: 0 12px;
+}
+
+.btn-label {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-label:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.btn-label.active {
+  color: white;
+  border-color: transparent;
+}
+
+.btn-label.active.polyp {
+  background-color: var(--polyp-color);
+}
+
+.btn-label.active.tumor {
+  background-color: var(--tumor-color);
+}
+
+.btn-icon {
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: 1px solid var(--border-color);
+  font-size: 16px; font-weight: bold;
+  color: var(--text-secondary); cursor: pointer;
+  width: 28px; height: 28px; border-radius: 4px;
+  transition: all 0.2s ease;
+}
+.btn-icon:hover { background-color: #de1717; color: white; border-color: #de1717; }
+
+.btn-add-annotation {
+  width: 100%; padding: 10px;
+  background-color: #F1F3F5; border: 1px solid var(--border-color);
+  border-radius: 6px; cursor: pointer;
+  font-weight: 500; color: var(--text-secondary);
+  transition: all 0.2s;
+}
+.btn-add-annotation:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.progress-indicator {
+  text-align: right; font-size: 14px;
+  color: var(--text-secondary); margin-bottom: 16px;
+}
+
+.action-buttons-stacked {
+  margin-top: auto; display: flex;
+  flex-direction: column; gap: 12px;
+}
+.btn-action {
+  padding: 14px; border-radius: 6px;
+  border: 1px solid; font-size: 16px;
+  font-weight: bold; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary {
+  background-color: var(--card-bg);
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+.btn-secondary:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white; border-color: var(--primary-color);
+}
+.btn-primary:hover {
+  background-color: var(--primary-color-hover);
+  border-color: var(--primary-color-hover);
+}
+
+.error-message {
+  font-size: 1.5em; color: var(--text-secondary);
+  text-align: center; width: 100%;
+  padding: 40px;
+}
+
+/* 彈出式提示視窗樣式 */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.alert-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.alert-modal {
+  background-color: white;
+  padding: 24px 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  max-width: 400px;
+  animation: fadeIn 0.2s ease; 
+}
+
+.alert-modal p {
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.alert-close-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.alert-close-btn:hover {
+  background-color: var(--primary-color-hover);
+}
